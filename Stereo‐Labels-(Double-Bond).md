@@ -1,6 +1,6 @@
 Similar to the previous rule, this one will check if E and Z stereo-labels are correct where they are assigned, remove or correct them if they are incorrect, and add labels where they are missing.
 
-#Theoretical Background
+# Theoretical Background
 
 ## Stereochemistry
 
