@@ -772,10 +772,15 @@ Fr | Ra | ** | Rf | Db | Sg | Bh | Hs | Mt | Ds | Rg | Cn | Nh | Fl | Mc | Lv | 
 1. The system should identify all written symbols on the canvas.
 
 2. The system should decompose all written symbols into element symbols (always starts with the capital letter), numbers and unknowns.
+
 NaCl -> sodium | chlorine
+
 CH3 -> carbon | hydrogen | number 3
+
 CoH -> cobalt | hydrogen
+
 COH -> carbon | oxygen | hydrogen
+
 NACL -> nitrogen | unknown | carbon | unknown
 
 3. If a written symbol cannot be decomposed into just element symbols and numbers, the system should display: “Inspecto has detected [incorrect written symbol], would you like to change it?”
