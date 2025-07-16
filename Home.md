@@ -9,4 +9,5 @@ Inspecto aspires to soon evolve into a comprehensive tool for the analysis of ch
 
 
 [How to: Apply rules](https://github.com/epam/inspecto/wiki/How-to:-Apply-rules)
+
 [How to: Create new rule](https://github.com/epam/inspecto/blob/main/creating-new-rule.md)
