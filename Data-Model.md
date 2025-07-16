@@ -123,4 +123,102 @@ classDiagram
 
 # Monomer
 
+```mermiad
+classDiagram
+%% === Page 2: Monomer ===================================================
+class RawKetType {
+  <<enumeration>>
+  MOLECULE = "molecule"
+  MONOMER  = "monomer"
+  MONOMER_TEMPLATE = "monomerTemplate"
+}
 
+class Charge {
+  <<enumeration>>
+  POSITIVE = 1
+  NEGATIVE = -1
+}
+
+class BOND_TYPES {
+  <<enumeration>>
+  SIGNLE  = 1
+  DOUBLE  = 2
+  TRIPLE  = 3
+  AROMATIC = 4
+}
+
+class KetcherNode {
+  - _id: string
+  - type: RawKetType
+  + id(): string
+  + type(): RawKetType
+}
+
+class Monomer {
+  - _monomerId: string
+  - _position: Location
+  - _monomerTemplate: MonomerTemplate
+  + get templateId(): string
+}
+
+class MonomerTemplate {
+  - _monomerTemplateId: string
+  - _atoms: Atom
+  - _bonds: Bond
+  - _graphView: Graph
+  + get templateId(): string
+}
+
+class Graph {
+  - _vertices: string
+  + addVertex(vertex: Atom): void
+  + addEdge(fromVertex: Atom, toVertex: Atom, edge: Bond): void
+  + getAdjacentVertex(vertex: Atom): Array<Bond>
+}
+
+class Atom {
+  - _label: string
+  - _location: Location
+  - _charge: Charge
+  + get x(): number
+  + get y(): number
+  + get z(): number
+  + toString(): string
+  + get label(): string
+  + get vector(): string
+  + changePosition(x: number, y?: number, z?: number)
+}
+
+class Bond {
+  - _type: BOND_TYPES
+  - _from: Atom
+  - _to: Atom
+  - _atomsIndexes: string
+  + get from(): Atom
+  + get to(): Atom
+  + get bondType(): BOND_TYPES
+  + getLength(): number
+  + get atomsIndexes(): string
+  + toString(): string
+}
+
+class Location {
+  - _x: number
+  - _y: number
+  - _z: number
+  + get x(): number
+  + get y(): number
+  + get z(): number
+  + toString(): string
+}
+
+%% ------------ Relationships (Monomer page)
+KetcherNode    <|-- Monomer
+KetcherNode    <|-- MonomerTemplate
+Monomer        *--  MonomerTemplate : 1
+Monomer        *--  Location        : 1
+MonomerTemplate *-- Atom            : *
+MonomerTemplate *-- Bond            : *
+Atom           *--  Location        : 1
+
+```
