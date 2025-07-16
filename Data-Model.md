@@ -123,7 +123,7 @@ classDiagram
 
 # Monomer
 
-```mermiad
+```mermaid
 classDiagram
 %% === Page 2: Monomer ===================================================
 class RawKetType {
