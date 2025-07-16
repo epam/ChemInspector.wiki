@@ -5,7 +5,7 @@ This page contains information of core methods Inspecto API and RulesManager API
 
 ## convertFileContentToStructure
 
-Converts file content of `MOL` and `SMILES` files into `Structure`.
+Converts file content of `MOL` and `SMILES` files into [`Structure`](https://github.com/epam/inspecto/blob/main/inspecto/models/Structure.ts).
 
 ```ts
 /**
@@ -16,7 +16,7 @@ Converts file content of `MOL` and `SMILES` files into `Structure`.
 
 ## structureToKet
 
-Converts `Structure` (data model representation) back into `KET` format.
+Converts [`Structure`](https://github.com/epam/inspecto/blob/main/inspecto/models/Structure.ts) (data model representation) back into `KET` format.
 
 ```ts
 /**
@@ -27,7 +27,7 @@ Converts `Structure` (data model representation) back into `KET` format.
 
 ## applyRulesToStructure
 
-Applies list of `Rules` to `Structure`. Returns set of result from `RulesManager.applyRule` method and mutated `Structure`.
+Applies list of `Rules` to [`Structure`](https://github.com/epam/inspecto/blob/main/inspecto/models/Structure.ts). Returns set of result from `RulesManager.applyRule` method and mutated [`Structure`](https://github.com/epam/inspecto/blob/main/inspecto/models/Structure.ts).
 
 ```ts
 /**
@@ -41,7 +41,7 @@ Applies list of `Rules` to `Structure`. Returns set of result from `RulesManager
 
 ## applyRule
 
-Applies one rule to `Structure`.
+Applies one rule to [`Structure`](https://github.com/epam/inspecto/blob/main/inspecto/models/Structure.ts).
 
 ```ts
 /**
