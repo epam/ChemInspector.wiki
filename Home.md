@@ -18,3 +18,15 @@ Inspecto aspires to soon evolve into a comprehensive tool for the analysis of ch
 1. https://github.com/epam/inspecto/wiki/Straight-Double-Bond
 1. https://github.com/epam/inspecto/wiki/Undefined-Chiral-Center
 
+
+# Data Model
+
+https://github.com/epam/inspecto/wiki/Data-Model
+
+# API
+
+https://github.com/epam/inspecto/wiki/API
+
+# How to: Apply rules
+
+https://github.com/epam/inspecto/wiki/How-to:-Apply-rules
