@@ -61,6 +61,63 @@ Gets all rules as array of rules.
  */
 ```
 
+## createRule<TConfig>
 
+Creates new `Rule` that will be registered in Inpsecto (in `runtime`) and might be used further.
+
+```ts
+/**
+ * @param {string} name
+ * @param {RuleAlgorithm<TConfig>} algorithm 
+ * @param {TConfig} config
+ * @param {string[]>} [tags]
+ * @param {string>} [description] 
+ * @returns {Rule<TConfig>}
+ */
+```
+
+## updateRuleConfig<TConfig>
+
+Updates existing rule's configuration.
+
+```ts
+/**
+ * @param {Rule<TConfig>} rule
+ * @param {TConfig} config 
+ * @returns {void}
+ */
+```
+
+## getRuleByName
+
+Returns `Rule` found by name.
+
+```ts
+/**
+ * @param {string} ruleName
+ * @returns {Rule<TConfig> | null}
+ */
+```
+
+## getRulesByTags
+
+Returns list of `Rules` found by tags added on rules creation.
+
+```ts
+/**
+ * @param {string[]} tags
+ * @returns {Rule<TConfig>[]}
+ */
+```
+
+## getRulesMeta
+
+Additional method that returns meta information.
+
+```ts
+/**
+ * @returns {Array<Pick<Rule<TConfig>, "name" | "tags" | "description">>}
+ */
+```
 
 
