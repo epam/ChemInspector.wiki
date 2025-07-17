@@ -2,84 +2,121 @@ This page contains information of Data Model used in Inspecto to describe chemic
 
 # Molecule
 
-
 ```mermaid
 classDiagram
     %% ───────────────────── Enumerations ─────────────────────
-    class RawKetType {
-        <<enumeration>>
-        MOLECULE = "molecule"
-        MONOMER = "monomer"
-        MONOMER_TEMPLATE = "monomerTemplate"
-    }
-
-    class Charge {
+    class CHARGE {
         <<enumeration>>
         POSITIVE = 1
         NEGATIVE = -1
+        NEUTRAL = 0
     }
-
+    class Radical {
+        <<enumeration>>
+        Monoradical = 1
+        Diradical_Singlet = 2
+        Diradical_Triplet = 3
+    }
     class BOND_TYPES {
         <<enumeration>>
         SINGLE = 1
         DOUBLE = 2
         TRIPLE = 3
         AROMATIC = 4
+        SINGLE_DOUBLE = 5
+        SINGLE_AROMATIC = 6
+        DOUBLE_AROMATIC = 7
+        ANY = 8
+        HYDROGEN = 9
     }
 
     %% ───────────────────── Core Entities ─────────────────────
     class Molecule {
         - _graphView: Graph
-        - _molId: string
-        - _atoms: Atom[]
-        - _bonds: Bond[]
-        - _sgroups: SGroup[]
-        + atoms(): Atom[]
-        + bonds(): Bond[]
-        + sgroups(): SGroup[]
-        + getBondsIndex(bond: Bond): number
-        + getGroupIndex(group: SGroup): number
+        + atoms: Atom[]
+        + bonds: Bond[]
+        + sgroups: SGroup[]
+        + getAtomIndex(atom: Atom): number
+        + getBondIndex(bond: Bond): number
+        + getGroupIndex(sgroup: SGroup): number
         + filterBondsByType(bondType: BOND_TYPES): Bond[]
+        + removeBond(bond: Bond): void
+        + getAtomBonds(atom: Atom): Bond[]
+        + getConnectedAtoms(atom: Atom): Atom[]
         + getAdjacentBonds(bond: Bond): Bond[]
     }
 
     class Graph {
-        - _vertices: Object
-        - getKey(vertex: Atom): string
-        + addVertex(vertex: Atom): void
-        + addEdge(fromVertex: Atom, toVertex: Atom, edge: Bond): void
-        + getAdjacentVertex(vertex: Atom): Atom[]
+        - _vertices: Map
+        - _getKey: (vertex) => string
+        + addVertex(vertex): void
+        + addEdge(fromVertex, toVertex, edge): void
+        + getAdjacentVertices(vertex): Array
     }
 
     class Atom {
+        + type: Types.ATOM
         - _label: string
         - _location: Location
-        - _charge: Charge
-        - _stereolabel: string
-        - _isotope: number
+        - _charge?: CHARGE
+        - _stereolabel?: string
+        - _isotope?: number
+        - _queryProperties?: QueryProperties
+        - _cip?: string
+        - _explicitValence?: number
+        - _mapping?: number
+        - _implicitHCount?: number
+        - _radical?: Radical
+        - _isPartOfSGroup?: boolean
+        + get charge(): CHARGE | 0
+        + set charge(newCharge: CHARGE)
+        + get stereolabel(): string | undefined
         + get x(): number
         + get y(): number
         + get z(): number
-        + toString(): string
         + get label(): string
-        + get vector(): number[]
-        + get stereoLabel(): string
-        + changePosition(x: number, y?: number, z?: number)
+        + set label(value: string)
+        + get isotope(): number | undefined
+        + set isotope(value: number)
+        + get vector(): [number, number, number]
+        + toString(): string
+        + changePosition(x: number, y?: number, z?: number): void
+        + get queryProperties(): QueryProperties | undefined
+        + set queryProperties(value: QueryProperties | undefined)
+        + get cip(): string | undefined
+        + set cip(value: string | undefined)
+        + get explicitValence(): number | undefined
+        + set explicitValence(value: number | undefined)
+        + get mapping(): number | undefined
+        + set mapping(value: number | undefined)
+        + get implicitHCount(): number | undefined
+        + set implicitHCount(value: number | undefined)
+        + get radical(): Radical | undefined
+        + set radical(value: Radical | undefined)
+        + get isPartOfSGroup(): boolean | undefined
+        + set isPartOfSGroup(value: boolean | undefined)
     }
 
     class Bond {
-        - _type: BOND_TYPES
-        - _atoms: Atom[]
-        - _atomsIndexes: number[]
-        - _stereo: number
+        + type: Types.BOND
+        + _type: BOND_TYPES
+        + atoms: [Atom, Atom]
+        - _atomsIndexes: [number, number]
+        + _stereo?: number
+        - _cip?: string
         + get from(): Atom
         + get to(): Atom
         + get bondType(): BOND_TYPES
-        + getLength(): number
-        + get atomsIndexes(): number[]
-        + toString(): string
-        + get stereo(): number
+        + set bondType(value: number)
+        + get stereo(): number | undefined
+        + set stereo(value: number | undefined)
         + deleteStereo(): void
+        + get cip(): string | undefined
+        + set cip(value: string | undefined)
+        + getLength(): number
+        + get atomsIndexes(): [number, number]
+        + getBondTypeName(): string
+        + toString(): string
     }
 
     class Location {
@@ -93,31 +130,31 @@ classDiagram
     }
 
     class SGroup {
-        - _atoms: number[]
-        - _name: string
-        - _id: number
-        - _attachmentPoints: AttachmentPoint[]
+        + type: Types.SGROUP
+        + sGroupType: Types.SGROUP
+        + atoms: number[]
+        + name: string
+        + id: number
+        + attachmentPoints: AttachmentPoint[]
     }
 
     class KetcherNode {
         - _id: string
-        - type: RawKetType
-        + id(): string
-        + type(): RawKetType
+        - _type: Types
+        + get id(): string
+        + get type(): Types
     }
 
     %% ───────────────────── Relationships ─────────────────────
-    Molecule "1" *-- "1" Graph
     Molecule "1" *-- "*" Atom
     Molecule "1" *-- "*" Bond
     Molecule "1" *-- "*" SGroup
-
+    Molecule "1" *-- "1" Graph
     Atom   "1" *-- "1" Location
-    Atom         --> Charge
-    Bond         --> BOND_TYPES
-    KetcherNode  --> RawKetType
-
-    Molecule <|-- KetcherNode
+    Bond   *-- Atom
+    Bond   --> BOND_TYPES
+    SGroup *-- AttachmentPoint
+    KetcherNode <|-- Molecule
 
 ```
 
@@ -125,100 +162,24 @@ classDiagram
 
 ```mermaid
 classDiagram
-%% === Page 2: Monomer ===================================================
-class RawKetType {
-  <<enumeration>>
-  MOLECULE = "molecule"
-  MONOMER  = "monomer"
-  MONOMER_TEMPLATE = "monomerTemplate"
-}
-
-class Charge {
-  <<enumeration>>
-  POSITIVE = 1
-  NEGATIVE = -1
-}
-
-class BOND_TYPES {
-  <<enumeration>>
-  SIGNLE  = 1
-  DOUBLE  = 2
-  TRIPLE  = 3
-  AROMATIC = 4
-}
-
-class KetcherNode {
-  - _id: string
-  - type: RawKetType
-  + id(): string
-  + type(): RawKetType
-}
-
-class Monomer {
-  - _monomerId: string
-  - _position: Location
-  - _monomerTemplate: MonomerTemplate
-  + get templateId(): string
-}
-
-class MonomerTemplate {
-  - _monomerTemplateId: string
-  - _atoms: Atom
-  - _bonds: Bond
-  - _graphView: Graph
-  + get templateId(): string
-}
-
-class Graph {
-  - _vertices: string
-  + addVertex(vertex: Atom): void
-  + addEdge(fromVertex: Atom, toVertex: Atom, edge: Bond): void
-  + getAdjacentVertex(vertex: Atom): Array<Bond>
-}
-
-class Atom {
-  - _label: string
-  - _location: Location
-  - _charge: Charge
-  + get x(): number
-  + get y(): number
-  + get z(): number
-  + toString(): string
-  + get label(): string
-  + get vector(): string
-  + changePosition(x: number, y?: number, z?: number)
-}
-
-class Bond {
-  - _type: BOND_TYPES
-  - _from: Atom
-  - _to: Atom
-  - _atomsIndexes: string
-  + get from(): Atom
-  + get to(): Atom
-  + get bondType(): BOND_TYPES
-  + getLength(): number
-  + get atomsIndexes(): string
-  + toString(): string
-}
-
-class Location {
-  - _x: number
-  - _y: number
-  - _z: number
-  + get x(): number
-  + get y(): number
-  + get z(): number
-  + toString(): string
-}
-
-%% ------------ Relationships (Monomer page)
-KetcherNode    <|-- Monomer
-KetcherNode    <|-- MonomerTemplate
-Monomer        *--  MonomerTemplate : 1
-Monomer        *--  Location        : 1
-MonomerTemplate *-- Atom            : *
-MonomerTemplate *-- Bond            : *
-Atom           *--  Location        : 1
-
+    class Monomer {
+        + templateId: string
+        - _monomerId: string
+        - _position: Location
+        - _monomerTemplate: MonomerTemplate
+    }
+    class MonomerTemplate {
+        + templateId: string
+        - _monomerTemplateId: string
+        - _atoms: Atom[]
+        - _bonds: Bond[]
+        - _graphView: Graph
+    }
+    Monomer <|-- KetcherNode
+    MonomerTemplate <|-- KetcherNode
+    Monomer *-- MonomerTemplate
+    Monomer *-- Location
+    MonomerTemplate *-- Atom
+    MonomerTemplate *-- Bond
+    MonomerTemplate *-- Graph
 ```
