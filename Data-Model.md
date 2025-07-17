@@ -162,24 +162,62 @@ classDiagram
 
 ```mermaid
 classDiagram
+    class KetcherNode {
+        <<abstract>>
+        + id: string
+        + type: Types
+    }
     class Monomer {
-        + templateId: string
         - _monomerId: string
         - _position: Location
         - _monomerTemplate: MonomerTemplate
+        + templateId: string
     }
     class MonomerTemplate {
-        + templateId: string
         - _monomerTemplateId: string
         - _atoms: Atom[]
         - _bonds: Bond[]
         - _graphView: Graph
+        + templateId: string
     }
-    Monomer <|-- KetcherNode
-    MonomerTemplate <|-- KetcherNode
-    Monomer *-- MonomerTemplate
-    Monomer *-- Location
-    MonomerTemplate *-- Atom
-    MonomerTemplate *-- Bond
-    MonomerTemplate *-- Graph
+    class Atom {
+        - _label: string
+        - _location: Location
+        - _charge: CHARGE
+        - _stereolabel: string
+        - _isotope: number
+        - _queryProperties: QueryProperties
+        - _cip: string
+        - _explicitValence: number
+        - _mapping: number
+        - _implicitHCount: number
+        - _radical: Radical
+        - _isPartOfSGroup: boolean
+    }
+    class Bond {
+        - _type: BOND_TYPES
+        - atoms: [Atom, Atom]
+        - _atomsIndexes: [number, number]
+        - _stereo: number
+        - _cip: string
+    }
+    class Graph {
+        - _vertices: Map
+        - _getKey: function
+    }
+    class Location {
+        - _x: number
+        - _y: number
+        - _z: number
+    }
+
+    Monomer --|> KetcherNode
+    MonomerTemplate --|> KetcherNode
+    Monomer --> MonomerTemplate : _monomerTemplate
+    Monomer --> Location : _position
+    MonomerTemplate --> Atom : _atoms
+    MonomerTemplate --> Bond : _bonds
+    MonomerTemplate --> Graph : _graphView
+    Atom --> Location : _location
+    Bond --> Atom : atoms
 ```
