@@ -1,39 +1,38 @@
-This page contains information of core methods Inspecto API and RulesManager API. The full API might be found in the repository.
-
+This page contains information about the core methods of the Inspecto API and RulesManager API. The full API can be found in the repository.
 
 # Inspecto
 
 ## convertFileContentToStructure
 
-Converts file content of `MOL` and `SMILES` files into [`Structure`](https://github.com/epam/inspecto/blob/main/inspecto/models/Structure.ts).
+Converts file content of `MOL` or `SMILES` files into a [`Structure`](https://github.com/epam/inspecto/blob/main/inspecto/models/Structure.ts) data model.
 
 ```ts
 /**
- * @param {string} fileContent 
- * @returns {Promise<Structure>}
+ * @param {string} fileContent - MOL, SMILES, or KET file content
+ * @returns {Promise<Structure>} - Parsed Structure instance
  */
 ```
 
 ## structureToKet
 
-Converts [`Structure`](https://github.com/epam/inspecto/blob/main/inspecto/models/Structure.ts) (data model representation) back into `KET` format.
+Converts a [`Structure`](https://github.com/epam/inspecto/blob/main/inspecto/models/Structure.ts) (data model representation) back into KET format (as a JSON string).
 
 ```ts
 /**
- * @param {Structure} structure 
- * @returns {string}
+ * @param {Structure} structure - Structure instance
+ * @returns {string} - KET format string
  */
 ```
 
 ## applyRulesToStructure
 
-Applies list of `Rules` to [`Structure`](https://github.com/epam/inspecto/blob/main/inspecto/models/Structure.ts). Returns set of result from `RulesManager.applyRule` method and mutated [`Structure`](https://github.com/epam/inspecto/blob/main/inspecto/models/Structure.ts).
+Applies a list of `Rule` objects to a [`Structure`](https://github.com/epam/inspecto/blob/main/inspecto/models/Structure.ts) or a string (MOL/SMILES/KET). Returns a set of results from `RulesManager.applyRule` and the (possibly mutated) Structure.
 
 ```ts
 /**
- * @param {Array<Rule<TConfig>>} rules 
- * @param {Structure>} structure 
- * @returns {Promise<{validation: InspectoResults, structure: Structure}>}
+ * @param {Array<Rule<any>>} rules - List of rules to apply
+ * @param {Structure | string} structure - Structure instance or file content
+ * @returns {Promise<{ validation: InspectoResults, structure: Structure }>} - Validation results and updated structure
  */
 ```
 
@@ -41,82 +40,82 @@ Applies list of `Rules` to [`Structure`](https://github.com/epam/inspecto/blob/m
 
 ## applyRule
 
-Applies one rule to [`Structure`](https://github.com/epam/inspecto/blob/main/inspecto/models/Structure.ts).
+Applies a single rule to a [`Structure`](https://github.com/epam/inspecto/blob/main/inspecto/models/Structure.ts).
 
 ```ts
 /**
- * @param {Rule<TConfig>} rules
- * @param {Structure>} structure 
- * @returns {RulesValidationResults[]}
+ * @param {Rule<any>} rule - Rule to apply
+ * @param {Structure} structure - Structure instance
+ * @returns {RulesValidationResults[]} - List of validation results
  */
 ```
 
 ## getAllRules
 
-Gets all rules as array of rules.
+Gets all registered rules as an array.
 
 ```ts
 /**
- * @returns {Array<Rule<TConfig>>}
+ * @returns {Array<Rule<any>>} - All registered rules
  */
 ```
 
 ## createRule<TConfig>
 
-Creates new `Rule` that will be registered in Inpsecto (in `runtime`) and might be used further.
+Creates a new `Rule` that will be registered in Inspecto (at runtime) and can be used further.
 
 ```ts
 /**
- * @param {string} name
- * @param {RuleAlgorithm<TConfig>} algorithm 
- * @param {TConfig} config
- * @param {string[]>} [tags]
- * @param {string>} [description] 
- * @returns {Rule<TConfig>}
+ * @param {string} name - Rule name
+ * @param {RuleAlgorithm<TConfig> | typeof BaseRule<TConfig>} algorithm - Rule logic
+ * @param {TConfig} config - Rule configuration
+ * @param {string[]} [tags] - Optional tags
+ * @param {string} [description] - Optional description
+ * @returns {Rule<TConfig>} - The created rule
  */
 ```
 
 ## updateRuleConfig<TConfig>
 
-Updates existing rule's configuration.
+Updates an existing rule's configuration (partial update allowed).
 
 ```ts
 /**
- * @param {Rule<TConfig>} rule
- * @param {TConfig} config 
+ * @param {Rule<TConfig>} rule - Rule to update
+ * @param {Partial<TConfig>} config - Partial config to merge
  * @returns {void}
  */
 ```
 
 ## getRuleByName
 
-Returns `Rule` found by name.
+Returns a `Rule` found by name, or `null` if not found.
 
 ```ts
 /**
- * @param {string} ruleName
- * @returns {Rule<TConfig> | null}
+ * @param {string} ruleName - Name of the rule
+ * @returns {Rule<any> | null} - The rule or null
  */
 ```
 
 ## getRulesByTags
 
-Returns list of `Rules` found by tags added on rules creation.
+Returns a list of `Rule` objects found by tags added on rule creation.
 
 ```ts
 /**
- * @param {string[]} tags
- * @returns {Rule<TConfig>[]}
+ * @param {string[]} tags - Tags to search for
+ * @returns {Array<Rule<any>>} - Rules with matching tags
  */
 ```
 
 ## getRulesMeta
 
-Additional method that returns meta information.
+Returns meta information about all rules (name, tags, description).
 
 ```ts
 /**
- * @returns {Array<Pick<Rule<TConfig>, "name" | "tags" | "description">>}
+ * @returns {Array<Pick<Rule<any>, "name" | "tags" | "description">>} - Meta info for all rules
  */
 ```
 
