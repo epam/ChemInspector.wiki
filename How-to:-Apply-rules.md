@@ -1,89 +1,103 @@
 # Introduction
 
-This page describes the process of using Inspecto from rules management perspective. It contains information on the process of importing and configuring rules built in Inspecto.
+This page describes the process of using Inspecto from a rules management perspective. It contains information on importing and configuring rules in Inspecto.
 
 # Installation
 
-Install Inspecto NPM package
+Install the Inspecto NPM package:
 
 ```
 npm i --save inspecto
 ```
 
-Inspecto provides three modules to use:
+Inspecto provides three main modules:
 
-* `/inspecto` - Inspecto object and corresponded TS types.
-* `/rules` - path to export rules.
-* `/utils` - path to export util functions.
-
+* `inspecto` - Inspecto object and corresponding TypeScript types.
+* `inspecto/rules` - Exports for rules and rules management.
+* `inspecto/utils` - Utility functions.
 
 # Using Inspecto Rules
 
-## Add dependencies to the code
+## Import dependencies
 
-To start using Inspecto and rules import required dependencies to the code
+To start using Inspecto and its rules, import the required dependencies:
 
 ```ts
-// Inpsecto itself
+// Inspecto main object
 import { Inspecto } from "inspecto";
-// Rules Manager to manage rules
+// RulesManager to manage rules
 import { RulesManager } from "inspecto/rules";
 ```
 
 ## Setup Rules List
 
-Inspecto uses the following API method to apply rules to the chemical structure
+Inspecto provides the following API method to apply rules to a chemical structure:
 
 ```ts
-applyRulesToStructure: (
+Inspecto.applyRulesToStructure(
   rules: Array<Rule<any>>,
-  structure: Structure,
-) => Promise<{
+  structure: Structure | string,
+): Promise<{
   validation: InspectoResults;
   structure: Structure;
 }>;
 ```
 
-First argument is a list of rules that is a simple array:
+- `rules`: An array of rules (see below for how to obtain them).
+- `structure`: Either a `Structure` object or a string (KET or other supported format). If a string is provided, Inspecto will convert it internally.
+
+Example of getting all rules:
 
 ```ts
-...
-// Rules Manager to manage rules
-import { RulesManager } from "inspecto/rules";  
- 
-const rules = RulesManager.getAllRules() // [...];
-...
+import { RulesManager } from "inspecto/rules";
+
+const rules = RulesManager.getAllRules();
 ```
 
-Since rules can mutate a structure, the order of rules might be important. This way of rules management provides flexibility. Also, there is possibility [Create new rule](https://github.com/epam/inspecto/blob/main/creating-new-rule.md) and provide it to the list.
-
+You can also select rules by name or tags:
 
 ```ts
-...
-// Rules Manager to manage rules
-import { RulesManager } from "inspecto/rules";  
- 
-const rules = [RulesManager.getRuleByName("rule1"), ...RulesManager.getRuleByTags(["bond"])];
-...
+const rules = [
+  RulesManager.getRuleByName("Valence"),
+  ...RulesManager.getRuleByTags(["bond"]),
+];
 ```
 
+> **Note:** Since rules can mutate a structure, the order of rules may be important. You can also [create a new rule](https://github.com/epam/inspecto/blob/main/creating-new-rule.md) and add it to the list.
 
-## Rules configuration
+## Applying Rules
 
-
-Each rule (including the custom one) has a capability of configuration, for example
-
-* constants (calculations errors, thresholds and etc)
-* feature flags (is rule mutates structure)
-* etc
-
-RulesManager provides API to update configuration in runtime via Rule entity's methods
+To apply rules to a structure:
 
 ```ts
-// TConfig is a TS Generic that is defined on Rule creation
+const result = await Inspecto.applyRulesToStructure(rules, structure);
+
+// result.validation contains the validation results
+// result.structure contains the (possibly mutated) structure
+```
+
+## Rules Configuration
+
+Each rule (including custom ones) can be configured at runtime. For example:
+
+- Constants (calculation errors, thresholds, etc.)
+- Feature flags (e.g., whether the rule mutates the structure)
+
+To update a rule's configuration:
+
+```ts
+// TConfig is a TypeScript generic defined for each rule
 RulesManager.updateRuleConfig<TConfig>(rule, config);
 ```
 
-New call of `Inspecto.applyRulesToStructure` method or `RulesManager.applyRule` will apply rule with update configuration.
+The next call to `Inspecto.applyRulesToStructure` or `RulesManager.applyRule` will use the updated configuration.
 
+---
+
+**Summary of changes:**
+- `Inspecto` is an object, not a class, and is imported from the main package.
+- The main API is `Inspecto.applyRulesToStructure(rules, structure)`.
+- Rules are managed and configured via `RulesManager`.
+- The structure can be a KET string or a `Structure` object.
+- Rule configuration is updated at runtime via `RulesManager.updateRuleConfig`.
 
