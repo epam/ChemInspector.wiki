@@ -12,3 +12,4 @@
 12. [Stereo‑Labels (Tetrahedral Chiral and Pseudo‑Asymmetric Centers)](https://github.com/epam/inspecto/wiki/Stereo%E2%80%90Labels-(Tetrahedral-Chiral-and-Pseudo%E2%80%90Asymmetric-Centers))
 13. [Straight Double Bond](https://github.com/epam/inspecto/wiki/Straight-Double-Bond)
 14. [Undefined Chiral Center](https://github.com/epam/inspecto/wiki/Undefined-Chiral-Center)
+15. [Aromaticity](https://github.com/epam/inspecto/wiki/Aromaticity)
